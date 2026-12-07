@@ -1258,19 +1258,32 @@ function setScreen(name) {
   document.body.dataset.screen = name;
   for (const [key, id] of Object.entries(OVERLAYS)) $(id).classList.toggle('hidden', key !== name);
   if (name === 'title') updateBestLine();
-  // バナーはタイトル・あそびかた・ひと休み・結果画面だけ（プレイ中はタップの邪魔になるので出さない）
-  Ads.setBanner(name === 'title' || name === 'howto' || name === 'pause' || name === 'over');
+  // バナーは結果画面だけ。中身の少ない画面（タイトル・あそびかた・ひと休み）には出さない
+  // （AdMob の「コンテンツより広告が多い」にならないように）
+  Ads.setBanner(name === 'over');
 }
 function updateBestLine() { $('bestLine').textContent = best > 0 ? T('bestLine', best.toLocaleString()) : ''; }
 
-// 全画面広告: プレイを始める・タイトルに戻る・ひと休みから再開する・もう一度遊ぶ、のたびに出す
+// 全画面広告: 結果画面から次へ進むとき（もう一度・タイトルへ）だけ。
+// 2 ゲームに 1 回まで、前回から 3 分以上あいたときだけ出す。リワード広告を見たゲームのあとは出さない。
+// プレイ開始・ひと休みからの再開・あそびかたから戻るときには出さない
+// （AdMob の「コンテンツより広告が多い」にならないように）
+const AD_EVERY_GAMES = 2;
+const AD_MIN_GAP_MS = 3 * 60 * 1000;
 let adBusy = false;
-async function withInterstitial(next) {
+let gamesSinceAd = 0;
+let lastAdAt = Date.now();  // 起動してすぐには出さない
+function interstitialDue() {
+  return screen === 'over' && contUsed === 0 && gamesSinceAd >= AD_EVERY_GAMES && Date.now() - lastAdAt >= AD_MIN_GAP_MS;
+}
+async function leaveResult(next) {
   if (adBusy) return;
-  if (Ads.available) {
+  if (Ads.available && interstitialDue()) {
     adBusy = true;
     await Ads.showInterstitial(3000);
     adBusy = false;
+    gamesSinceAd = 0;
+    lastAdAt = Date.now();
   }
   next();
 }
@@ -1286,12 +1299,16 @@ function startGame() {
   activateOne();
   setScreen('play');
 }
-function playFromMenu() { initAudio(); Ads.setBanner(false); withInterstitial(startGame); }
+function playFromMenu() {
+  initAudio();
+  Ads.setBanner(false);
+  if (screen === 'over') leaveResult(startGame);
+  else startGame();
+}
 function goTitle() {
-  withInterstitial(() => {
-    mode = 'title'; paused = false; overTimer = -1;
-    setScreen('title');
-  });
+  const go = () => { mode = 'title'; paused = false; overTimer = -1; setScreen('title'); };
+  if (screen === 'over') leaveResult(go);
+  else go();
 }
 function pauseGame() {
   if (screen !== 'play') return;
@@ -1300,11 +1317,12 @@ function pauseGame() {
 }
 function resumeGame() {
   if (screen !== 'pause') return;
-  Ads.setBanner(false);  // 広告のあとはすぐプレイに戻るので、バナーは出し直さない
-  withInterstitial(() => { paused = false; setScreen('play'); });
+  paused = false;
+  setScreen('play');
 }
 function gameOver() {
   closeContinue();
+  gamesSinceAd++;
   mode = 'over';
   paused = false;
   const isBest = score > best;
