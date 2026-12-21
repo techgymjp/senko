@@ -11,7 +11,7 @@ const root = path.join(__dirname, '..');
 const out = path.join(root, 'www');
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
-for (const item of ['index.html', 'game.js', 'ads.js', 'vendor']) {
+for (const item of ['index.html', 'game.js', 'ads.js', 'lang', 'vendor']) {
   const src = path.join(root, item);
   if (fs.existsSync(src)) fs.cpSync(src, path.join(out, item), { recursive: true });
 }

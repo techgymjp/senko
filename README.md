@@ -18,6 +18,12 @@
 - 地面に落とすと命がひとつ減り、3 つ失うとおしまい。20 連続ごとに命がひとつ戻ります。
 - 燃えている火玉を早まって触ると連続が途切れます。
 
+## 言語
+
+- 15 言語に対応（日本語・英語・スペイン語・ポルトガル語・ドイツ語・フランス語・イタリア語・韓国語・繁体字中国語・インドネシア語・ロシア語・ベトナム語・トルコ語・タイ語・アラビア語）
+- 文言は `lang/<言語>.js` に言語ごとに分けている。言語は URL の `?lang=` → 前回選んだ言語 → 端末の言語 → 英語 の順に決まり、タイトル画面と結果画面の左下で切り替えられる
+- アラビア語は右から左（`dir="rtl"`）。Android のアプリ名も `android/app/src/main/res/values-<言語>/strings.xml` で各言語に
+
 ## 技術メモ
 
 - Three.js（`vendor/` に同梱、r160）＋ブルーム。Web 版はビルド不要の静的サイトです（GitHub Pages で公開）。
@@ -68,7 +74,8 @@ AdMob のアプリ ID は `android/app/src/main/res/values/strings.xml` の `adm
 
 | ファイル | 内容 |
 | --- | --- |
-| `index.html` | 画面（タイトル・あそびかた・ひと休み・結果など）と、日本語・英語の文言 |
+| `index.html` | 画面（タイトル・あそびかた・ひと休み・結果など）と、言語の選び方 |
+| `lang/<言語>.js` | 15 言語の文言（ja, en, es, pt, de, fr, it, ko, zh-TW, id, ru, vi, tr, th, ar） |
 | `game.js` | ゲーム本体（3D 描画・線香花火・音・画面の流れ） |
 | `ads.js` | 広告（Android アプリのときだけ動く） |
 | `ads-config.js` / `build-info.js` | 広告のモードとバージョン表示（ビルド時に `www/` へ生成し直す） |
@@ -77,6 +84,9 @@ AdMob のアプリ ID は `android/app/src/main/res/values/strings.xml` の `adm
 | `assets/` | アイコンと起動画面の元画像 |
 | `scripts/build-web.js` | Web ファイルを `www/` にまとめる |
 | `docs/store/` | ストアの掲載文の下書き |
+| `docs/store/play/<locale>/` | Google Play 用の 15 言語のスクリーンショット（各言語のゲーム画面＋見出し）とフィーチャーグラフィック |
+| `docs/store/listings/listings.json` | 各言語のタイトル（登録済み）と、日英の説明文の下書き |
+| `scripts/store/` | ストア画像を作り直すスクリプトと見出し |
 
 ## ライセンス
 
@@ -91,4 +101,4 @@ AdMob のアプリ ID は `android/app/src/main/res/values/strings.xml` の `adm
 - The sparkler goes through its real stages: ignition → *botan* (peony) → *matsuba* (pine needles) → *yanagi* (willow) → *chirigiku* (falling chrysanthemum), and finally the glowing bead **drops**.
 - Tap the falling bead in mid-air before it hits the ground. The sooner you catch it, the higher the score (Perfect 300 / Great 200 / Good 100). Streaks raise a multiplier.
 - More sparklers keep appearing and burn faster over time. Drop three beads and the game is over (every 20 catches in a row gives one back).
-- The language follows your browser setting; use the button at the bottom-left to switch between English and Japanese (or add `?lang=en` / `?lang=ja` to the URL).
+- Available in 15 languages (Japanese, English, Spanish, Portuguese, German, French, Italian, Korean, Traditional Chinese, Indonesian, Russian, Vietnamese, Turkish, Thai and Arabic). The language follows your device setting; use the selector at the bottom-left of the title screen to change it (or add `?lang=fr` etc. to the URL).

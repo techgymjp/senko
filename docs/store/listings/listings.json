@@ -1,0 +1,52 @@
+{
+  "_note": "title は Google Play に登録済みの各言語のタイトル（2026-12-21 に公開ページから取得）。shortDescription / fullDescription は ja-JP・en-US だけの下書き（docs/store/listing.md と同じ。15 言語対応に合わせて直した）。ほかの言語の説明文は登録済みのものを使い、ここには入れていない。",
+  "ja-JP": {
+    "title": "線香花火：火玉をキャッチする癒やしの3D花火ゲーム",
+    "shortDescription": "火玉がぽたりと落ちた瞬間にタップ！夏の夜の縁側で癒される、リアルな3D線香花火の花火ゲーム。",
+    "fullDescription": "夏の夜、縁側で線香花火。\n火をつけると「牡丹」「松葉」「柳」「散り菊」と姿を変えて、最後に火玉が ぽたり と落ちます。\nその火玉が地面につく前に、空中でタップして受け止める、シンプルで奥深い花火ゲームです。\n\n■ 遊び方\n・落ちてくる火玉を、地面につく前にタップしてキャッチ\n・落ちてすぐ取るほど高得点。続けて取ると得点が上がる\n・地面に落とすと命がひとつ減り、3 つなくなるとおしまい\n・花火はどんどん増えて、燃えるのも速くなる。集中力と反射神経が試される\n・燃えている火玉を早まって触ると、連続が途切れる\n\n■ 見どころ\n・着火から散り菊まで、本物の線香花火の移り変わりを 3D で再現\n・ぱっと開く牡丹、松の葉のように枝分かれする松葉、しだれる柳\n・火花の明かりが縁側の床や庭の飛び石を照らす、和風の夏の夜\n・キャッチした火玉は、金色の花火になって弾ける\n\n■ 音でも癒される\n・ぱちぱちという火花の音、ぽたっと落ちる音\n・風鈴、虫の声、遠くから聞こえる夏祭りのお囃子\n・音はすべてこのゲームのために作りました。音を出して遊ぶのがおすすめです\n\n■ こんな人に\n・夏や花火が好きな人、夏祭りの気分を味わいたい人\n・ちょっとした暇つぶしに、1 回数分で遊べるゲームを探している人\n・寝る前にリラックスしたい人\n\n■ そのほか\n・無料で遊べます（広告が表示されます）\n・オフラインでも遊べます\n・日本語・英語など 15 の言語に対応\n・ゲーム中は文字を出さず、線香花火だけに集中できます"
+  },
+  "en-US": {
+    "title": "Senko Hanabi: Sparkler ASMR 3D",
+    "shortDescription": "Tap the glowing bead as it drops! A relaxing 3D Japanese sparkler fireworks game",
+    "fullDescription": "A summer night on a Japanese veranda, and a senko hanabi sparkler in your hand.\nLight it and watch it change, from peony to pine needles, willow and falling chrysanthemum, until the glowing bead finally drops.\nTap it in mid-air before it hits the ground. A simple, calm and surprisingly gripping fireworks game.\n\nHOW TO PLAY\n- Tap the falling bead to catch it before it reaches the ground\n- The sooner you catch it, the higher the score. Catch them in a row to earn more\n- Dropping a bead costs a life. Lose all three and the game is over\n- More and more sparklers appear and burn faster, testing your focus and reflexes\n- Touching a bead that is still burning breaks your streak\n\nHIGHLIGHTS\n- Every stage of a real Japanese sparkler, from ignition to the last falling sparks, recreated in 3D\n- Peony bursts, pine-needle sparks that branch out, and drooping willow sparks\n- Sparks light up the wooden veranda and the stones of the garden\n- Catch a bead and it bursts into golden fireworks\n\nRELAXING SOUNDS\n- Crackling sparks and the soft drop of the bead\n- Wind chimes, crickets and a distant summer festival\n- All sounds were made for this game. Play with the sound on\n\nGREAT FOR\n- Anyone who loves summer, fireworks and Japanese culture\n- A quick casual game for a few minutes of free time\n- Unwinding before bed\n\nALSO\n- Free to play (contains ads)\n- Plays offline\n- Available in 15 languages, including English and Japanese\n- No text on screen while you play, so you can focus on the sparkler"
+  },
+  "es-419": {
+    "title": "Senko Hanabi: Bengala 3D"
+  },
+  "pt-BR": {
+    "title": "Senko Hanabi: Estrelinha 3D"
+  },
+  "de-DE": {
+    "title": "Senko Hanabi: Wunderkerze 3D"
+  },
+  "fr-FR": {
+    "title": "Senko Hanabi : cierge 3D"
+  },
+  "it-IT": {
+    "title": "Senko Hanabi: stellina 3D"
+  },
+  "ko-KR": {
+    "title": "선향불꽃: 힐링 3D 불꽃놀이"
+  },
+  "zh-TW": {
+    "title": "線香花火：療癒3D仙女棒"
+  },
+  "id": {
+    "title": "Senko Hanabi: Kembang Api 3D"
+  },
+  "ru-RU": {
+    "title": "Сэнко-ханаби: ASMR-огонь 3D"
+  },
+  "vi": {
+    "title": "Senko Hanabi: Pháo que ASMR 3D"
+  },
+  "tr-TR": {
+    "title": "Senko Hanabi: Maytap ASMR 3D"
+  },
+  "th": {
+    "title": "เซ็นโกะฮานาบิ: ไฟเย็น ASMR 3D"
+  },
+  "ar": {
+    "title": "سينكو هانابي: شرارة ASMR 3D"
+  }
+}

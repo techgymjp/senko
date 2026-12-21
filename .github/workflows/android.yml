@@ -6,6 +6,7 @@ on:
       - 'index.html'
       - 'game.js'
       - 'ads.js'
+      - 'lang/**'
       - 'ads-config.js'
       - 'build-info.js'
       - 'vendor/**'

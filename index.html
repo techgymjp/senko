@@ -8,7 +8,7 @@
 <title>線香花火</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&family=Noto+Serif:wght@400;700&family=Noto+Serif+KR:wght@400;700&family=Noto+Serif+TC:wght@400;700&family=Noto+Serif+Thai:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #05060d;
@@ -31,6 +31,11 @@
     transition: opacity .8s ease; z-index: 2;
   }
   .ov.hidden { opacity: 0; pointer-events: none; }
+  /* 入りきらない小さな画面では、画面ごと縦にスクロールできるようにする（上下が切れないように） */
+  .ov { overflow-y: auto; justify-content: safe center; touch-action: pan-y; }
+  #howto { gap: 12px; }
+  html:not([lang="ja"]) .rules { font-size: clamp(13px, 3.7vw, 16px); line-height: 1.55; }
+  html:not([lang="ja"]) .rules li { margin-bottom: 5px; }
   h1 {
     margin: 0; font-weight: 700; font-size: clamp(44px, 12vw, 96px); letter-spacing: .32em; padding-left: .32em;
     color: #ffe8c2;
@@ -71,9 +76,9 @@
   }
   .caption { margin: -8px 0 0; font-size: 12px; letter-spacing: .16em; color: var(--ink-dim); text-transform: uppercase; }
   .caption:empty { display: none; }
-  html[lang="en"] h2 { letter-spacing: .12em; padding-left: .12em; }
-  html[lang="en"] button.main { letter-spacing: .14em; padding-left: calc(34px + .14em); }
-  html[lang="en"] .sub { letter-spacing: .02em; line-height: 1.8; }
+  html:not([lang="ja"]) h2 { letter-spacing: .12em; padding-left: .12em; }
+  html:not([lang="ja"]) button.main { letter-spacing: .14em; padding-left: calc(34px + .14em); }
+  html:not([lang="ja"]) .sub { letter-spacing: .02em; line-height: 1.8; }
   .tagline { margin: 0; font-size: clamp(17px, 4.6vw, 22px); letter-spacing: .14em; text-shadow: 0 1px 8px #000; }
   .bestLine { margin: 0; font-size: 16px; letter-spacing: .14em; color: var(--ink-dim); min-height: 1.2em; }
   .btns { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 6px; }
@@ -81,8 +86,8 @@
     font: inherit; font-size: 17px; letter-spacing: .2em; padding: 11px 30px 11px calc(30px + .2em);
     color: var(--ink); background: rgba(5,6,13,.45); border: 1px solid rgba(244,230,200,.35); border-radius: 999px; cursor: pointer;
   }
-  html[lang="en"] button.ghost { letter-spacing: .08em; padding-left: calc(30px + .08em); }
-  .rules { margin: 0; padding: 0 0 0 1.3em; max-width: 26em; text-align: left; line-height: 1.85; font-size: clamp(15px, 4vw, 17px); text-shadow: 0 1px 6px #000; }
+  html:not([lang="ja"]) button.ghost { letter-spacing: .08em; padding-left: calc(30px + .08em); }
+  .rules { margin: 0; padding: 0; padding-inline-start: 1.3em; max-width: 26em; text-align: start; line-height: 1.85; font-size: clamp(15px, 4vw, 17px); text-shadow: 0 1px 6px #000; }
   .rules li { margin: 0 0 6px; }
   .rules em { font-style: normal; color: var(--fire); }
   #contNote, #contUsed, #shareMsg { margin: 0; font-size: 14px; color: var(--ink-dim); letter-spacing: .06em; min-height: 1.2em; }
@@ -104,6 +109,19 @@
   /* アプリの結果画面ではバナー広告(高さ 50)と重ならないよう、下のボタンを上げる */
   body.native[data-screen="over"] #lang, body.native[data-screen="over"] #mute { bottom: max(62px, calc(env(safe-area-inset-bottom) + 50px)); }
   @media (max-height: 620px) { .rules { font-size: 14px; line-height: 1.6; } h2 { font-size: 30px; } }
+  /* 言語ごとのフォント（題字の「線香花火」はどの言語でも日本語の明朝体） */
+  html[lang="ko"] body { font-family: 'Noto Serif KR', serif; }
+  html[lang="zh-TW"] body { font-family: 'Noto Serif TC', serif; }
+  html[lang="th"] body { font-family: 'Noto Serif Thai', 'Noto Serif', serif; }
+  html[lang="ar"] body { font-family: 'Noto Naskh Arabic', 'Noto Serif', serif; }
+  html[lang="ru"] body, html[lang="vi"] body { font-family: 'Noto Serif', serif; }
+  h1 { font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif; }
+  /* アラビア文字は字間をあけるとつながりが切れる。タイ文字も字間はあけない */
+  html[lang="ar"] body :not(h1), html[lang="th"] body :not(h1) { letter-spacing: 0 !important; }
+  html[lang="ar"] .caption, html[lang="th"] .caption { text-transform: none; }
+  html[lang="ar"] button.main, html[lang="ar"] button.ghost, html[lang="th"] button.main, html[lang="th"] button.ghost { padding-left: 30px; padding-right: 30px; }
+  select#lang { -webkit-appearance: none; appearance: none; text-align: center; max-width: 46vw; }
+  select#lang option { background: #05060d; color: #f4e6c8; }
   #err { display: none; position: fixed; inset: 0; align-items: center; justify-content: center; padding: 16px; text-align: center; z-index: 5; }
 </style>
 <script type="importmap">
@@ -140,14 +158,14 @@
   #storeLink small { font-size: 11px; letter-spacing: .08em; color: var(--ink-dim); }
   #storeLink b { font-size: 15px; letter-spacing: .04em; }
   #storeNote { margin: -8px 0 0; font-size: 10px; color: rgba(244,230,200,.45); }
-  html[lang="ja"] #storeLink .en, html[lang="ja"] #storeNote .en, html[lang="en"] #storeLink .ja, html[lang="en"] #storeNote .ja { display: none; }
   @media (max-height: 620px) { #storeNote { display: none; } }
   </style>
   <a id="storeLink" href="https://play.google.com/store/apps/details?id=jp.techgym.senko" target="_blank" rel="noopener">
     <span class="gp" aria-hidden="true">▶</span>
-    <span><small class="ja">Android アプリ版</small><small class="en">Android app</small><b class="ja">Google Play で入手</b><b class="en">Get it on Google Play</b></span>
+    <span><small data-store="storeSmall">Android アプリ版</small><b data-store="storeBig">Google Play で入手</b></span>
   </a>
-  <p id="storeNote"><span class="ja">Google Play および Google Play ロゴは Google LLC の商標です。</span><span class="en">Google Play and the Google Play logo are trademarks of Google LLC.</span></p>
+  <p id="storeNote" data-store="storeNote">Google Play および Google Play ロゴは Google LLC の商標です。</p>
+  <script>window.SENKO_STORE = {"ja": {"storeSmall": "Android アプリ版", "storeBig": "Google Play で入手", "storeNote": "Google Play および Google Play ロゴは Google LLC の商標です。"}, "en": {"storeSmall": "Android app", "storeBig": "Get it on Google Play", "storeNote": "Google Play and the Google Play logo are trademarks of Google LLC."}, "es": {"storeSmall": "App para Android", "storeBig": "Disponible en Google Play", "storeNote": "Google Play y el logotipo de Google Play son marcas comerciales de Google LLC."}, "pt": {"storeSmall": "App para Android", "storeBig": "Disponível no Google Play", "storeNote": "Google Play e o logotipo do Google Play são marcas comerciais da Google LLC."}, "de": {"storeSmall": "Android-App", "storeBig": "Jetzt bei Google Play", "storeNote": "Google Play und das Google Play-Logo sind Marken von Google LLC."}, "fr": {"storeSmall": "Application Android", "storeBig": "Disponible sur Google Play", "storeNote": "Google Play et le logo Google Play sont des marques de Google LLC."}, "it": {"storeSmall": "App per Android", "storeBig": "Disponibile su Google Play", "storeNote": "Google Play e il logo Google Play sono marchi di Google LLC."}, "ko": {"storeSmall": "Android 앱", "storeBig": "Google Play에서 다운로드", "storeNote": "Google Play 및 Google Play 로고는 Google LLC의 상표입니다."}, "zh-TW": {"storeSmall": "Android 應用程式", "storeBig": "立即下載 Google Play", "storeNote": "Google Play 和 Google Play 標誌是 Google LLC 的商標。"}, "id": {"storeSmall": "Aplikasi Android", "storeBig": "Temukan di Google Play", "storeNote": "Google Play dan logo Google Play adalah merek dagang Google LLC."}, "ru": {"storeSmall": "Приложение для Android", "storeBig": "Доступно в Google Play", "storeNote": "Google Play и логотип Google Play являются товарными знаками Google LLC."}, "vi": {"storeSmall": "Ứng dụng Android", "storeBig": "Tải nội dung trên Google Play", "storeNote": "Google Play và biểu trưng Google Play là nhãn hiệu của Google LLC."}, "tr": {"storeSmall": "Android uygulaması", "storeBig": "Google Play'den alın", "storeNote": "Google Play ve Google Play logosu, Google LLC'nin ticari markalarıdır."}, "th": {"storeSmall": "แอป Android", "storeBig": "ดาวน์โหลดจาก Google Play", "storeNote": "Google Play และโลโก้ Google Play เป็นเครื่องหมายการค้าของ Google LLC"}, "ar": {"storeSmall": "تطبيق Android", "storeBig": "احصل عليه من Google Play", "storeNote": "Google Play وشعار Google Play علامتان تجاريتان لشركة Google LLC."}};</script>
   <!-- /web-only -->
 </div>
 
@@ -207,88 +225,70 @@
 
 <button id="pauseBtn" aria-label="一時停止"></button>
 <button id="mute" aria-label="音のオン・オフ">♪</button>
-<button id="lang" aria-label="Language">EN</button>
+<select id="lang" aria-label="Language"></select>
 <div id="err" data-i18n="err">このブラウザでは 3D 表示（WebGL）が使えないようです。</div>
 
 <script src="./ads-config.js"></script>
 <script src="./build-info.js"></script>
 <script src="./ads.js"></script>
+<script src="./lang/ja.js"></script>
+<script src="./lang/en.js"></script>
+<script src="./lang/es.js"></script>
+<script src="./lang/pt.js"></script>
+<script src="./lang/de.js"></script>
+<script src="./lang/fr.js"></script>
+<script src="./lang/it.js"></script>
+<script src="./lang/ko.js"></script>
+<script src="./lang/zh-TW.js"></script>
+<script src="./lang/id.js"></script>
+<script src="./lang/ru.js"></script>
+<script src="./lang/vi.js"></script>
+<script src="./lang/tr.js"></script>
+<script src="./lang/th.js"></script>
+<script src="./lang/ar.js"></script>
 <script>
+// 言語: URL の ?lang= → 前回選んだ言語 → 端末の言語 → 英語 の順に決める
 (() => {
-  const STR = {
-    ja: {
-      title: '線香花火',
-      desc: '縁側で楽しむ線香花火ゲーム。火玉がぽたりと落ちた瞬間、空中でタップ。',
-      caption: '',
-      tagline: '夏の夜、縁側にて。',
-      bestLine: n => `最高 ${n} 点`,
-      play: '火をつける', howto: 'あそびかた', back: 'もどる',
-      rule1: '線香花火は「着火 → 牡丹 → 松葉 → 柳 → 散り菊」と移り変わり、最後に火玉が <em>ぽたり</em> と落ちます。',
-      rule2: '落ちた火玉が地面につく前に、空中でタップしてください。',
-      rule3: '落ちてすぐ取るほど高得点。続けて取ると得点が上がります。',
-      rule4: '地面に落とすと命（右上の火玉）がひとつ減り、3つなくなるとおしまい。花火はどんどん増えます。',
-      rule5: '燃えている火玉を早まって触ると、連続が途切れます。音を出して遊んでください。',
-      paused: 'ひと休み', resume: 'つづける', toTitle: 'タイトルへ', pause: '一時停止',
-      contTitle: 'もう一本？', contNote: '広告を見ると、命がひとつ戻って続けられます（1回だけ）',
-      contWatch: '広告を見て続ける', contSkip: n => `おしまいにする（${n}）`, contLoading: '広告を読み込み中…',
-      contFail: '広告を読み込めませんでした', contUsed: n => `コンティニュー ${n} 回`,
-      over: 'おしまい', score: '得点', best: '最高', retry: 'もう一度',
-      share: '結果をシェア', shareTitle: '線香花火', shareDialog: '結果をシェア', copied: '結果をコピーしました',
-      shareText: (s, c, u) => `縁側の線香花火で ${s} 点！` + (c >= 2 ? `（最大 ${c} 連）` : '') + (u ? `［コンティニュー ${u} 回］` : '') + ' #線香花火',
-      privacy: 'プライバシーポリシー', privacyUrl: 'https://techgym.jp/privacy-policy/', adSettings: '広告の設定',
-      err: 'このブラウザでは 3D 表示（WebGL）が使えないようです。',
-      mute: '音のオン・オフ', toggle: 'EN', toggleLabel: 'Switch to English',
-      newBest: '― 自己最高 ―', maxCombo: n => `最大 ${n} 連`,
-    },
-    en: {
-      title: 'Senko Hanabi — Japanese Sparkler',
-      desc: 'A Japanese sparkler game on a summer-night veranda. Tap the glowing bead the moment it drops.',
-      caption: 'Senko Hanabi · Japanese sparkler',
-      tagline: 'A summer night on the veranda.',
-      bestLine: n => `Best ${n}`,
-      play: 'Light it', howto: 'How to play', back: 'Back',
-      rule1: 'A sparkler burns through its stages — ignition, peony, pine needles, willow and falling chrysanthemum — and finally the glowing bead <em>drops</em>.',
-      rule2: 'Tap the falling bead in mid-air before it hits the ground.',
-      rule3: 'The sooner you catch it, the higher the score. Catch them in a row to earn more.',
-      rule4: 'Dropping a bead costs a life (the beads at the top right). Lose all three and it is over. More and more sparklers appear.',
-      rule5: 'Touching a bead that is still burning breaks your streak. Play with the sound on.',
-      paused: 'Paused', resume: 'Resume', toTitle: 'Title', pause: 'Pause',
-      contTitle: 'One more?', contNote: 'Watch an ad to get one life back and keep going (once per game).',
-      contWatch: 'Watch an ad to continue', contSkip: n => `End game (${n})`, contLoading: 'Loading the ad…',
-      contFail: 'The ad could not be loaded.', contUsed: n => `Continued ${n} time${n > 1 ? 's' : ''}`,
-      over: 'Burnt out', score: 'Score', best: 'Best', retry: 'Play again',
-      share: 'Share result', shareTitle: 'Senko Hanabi', shareDialog: 'Share result', copied: 'Result copied',
-      shareText: (s, c, u) => `I scored ${s} in Senko Hanabi, the Japanese sparkler game!` + (c >= 2 ? ` (best streak ${c})` : '') + (u ? ` [continued ${u}x]` : '') + ' #SenkoHanabi',
-      privacy: 'Privacy Policy', privacyUrl: 'https://techgym.jp/privacy-policy-en/', adSettings: 'Ad settings',
-      err: '3D graphics (WebGL) are not available in this browser.',
-      mute: 'Sound on/off', toggle: '日本語', toggleLabel: '日本語に切り替え',
-      newBest: '— New best —', maxCombo: n => `Best streak: ${n}`,
-    },
+  const LANGS = window.SENKO_LANGS;
+  const CODES = ["ja", "en", "es", "pt", "de", "fr", "it", "ko", "zh-TW", "id", "ru", "vi", "tr", "th", "ar"];
+  const RTL = ['ar'];
+  const pick = (tag) => {
+    tag = String(tag || '').toLowerCase();
+    if (!tag) return null;
+    if (tag.startsWith('zh')) return 'zh-TW';
+    const base = tag.split(/[-_]/)[0];
+    if (base === 'in') return 'id';
+    return CODES.includes(base) ? base : null;
   };
-  let lang = 'ja';
+  let lang = 'en';
   try {
     const q = new URLSearchParams(location.search).get('lang');
     const saved = localStorage.getItem('senko-lang');
-    if (q === 'ja' || q === 'en') lang = q;
-    else if (saved === 'ja' || saved === 'en') lang = saved;
-    else lang = (navigator.languages || [navigator.language || '']).some(l => /^ja/i.test(l)) ? 'ja' : 'en';
+    lang = (q && CODES.find(c => c.toLowerCase() === q.toLowerCase())) || pick(q)
+      || (saved && CODES.includes(saved) ? saved : null)
+      || (navigator.languages || [navigator.language]).map(pick).find(Boolean) || 'en';
   } catch (e) {}
-  const t = (k, ...a) => { const v = STR[lang][k]; return typeof v === 'function' ? v(...a) : v; };
+  const t = (k, ...a) => { const d = LANGS[lang] || LANGS.en; const v = k in d ? d[k] : LANGS.en[k]; return typeof v === 'function' ? v(...a) : v; };
+  const sel = document.getElementById('lang');
+  for (const c of CODES) { const o = document.createElement('option'); o.value = c; o.textContent = LANGS[c].name; sel.appendChild(o); }
   function apply() {
-    document.documentElement.lang = lang;
+    const html = document.documentElement;
+    html.lang = lang;
+    html.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
     document.title = t('title');
     document.querySelector('meta[name="description"]').content = t('desc');
     document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+    const store = window.SENKO_STORE && (window.SENKO_STORE[lang] || window.SENKO_STORE.en);
+    if (store) document.querySelectorAll('[data-store]').forEach(el => { el.textContent = store[el.dataset.store]; });
     document.getElementById('mute').setAttribute('aria-label', t('mute'));
     document.getElementById('pauseBtn').setAttribute('aria-label', t('pause'));
     document.getElementById('privacyLink').href = t('privacyUrl');
-    const b = document.getElementById('lang');
-    b.textContent = t('toggle'); b.setAttribute('aria-label', t('toggleLabel'));
+    sel.value = lang; sel.setAttribute('aria-label', t('langLabel'));
     window.dispatchEvent(new Event('senko-lang'));
   }
   window.SENKO_T = t;
-  document.getElementById('lang').addEventListener('click', () => {
-    lang = lang === 'ja' ? 'en' : 'ja';
+  sel.addEventListener('change', () => {
+    lang = sel.value;
     try { localStorage.setItem('senko-lang', lang); } catch (e) {}
     apply();
   });

@@ -72,7 +72,7 @@ Google Play にはキーワード欄がないため、検索に使われる「�
 ■ そのほか
 ・無料で遊べます（広告が表示されます）
 ・オフラインでも遊べます
-・日本語と英語に対応
+・日本語・英語など 15 の言語に対応
 ・ゲーム中は文字を出さず、線香花火だけに集中できます
 
 ---
@@ -119,5 +119,5 @@ GREAT FOR
 ALSO
 - Free to play (contains ads)
 - Plays offline
-- Japanese and English
+- Available in 15 languages, including English and Japanese
 - No text on screen while you play, so you can focus on the sparkler
