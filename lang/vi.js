@@ -41,5 +41,5 @@
   langLabel: "Ngôn ngữ",
   newBest: "— Kỷ lục mới —",
   maxCombo: n => `Chuỗi dài nhất: ${n}`,
-  shareText: (s, c, u) => `Mình đạt ${s} điểm trong Senko Hanabi, trò chơi pháo que Nhật Bản!` + (c >= 2 ? ` (chuỗi dài nhất ${c})` : '') + (u ? ` [chơi tiếp ${u} lần]` : '') + " #SenkoHanabi",
+  shareText: (s, c, u) => `Mình đạt ${s} điểm trong Senko Hanabi, trò chơi pháo que Nhật Bản!` + (c >= 2 ? ` (chuỗi dài nhất ${c})` : '') + (u ? ` [chơi tiếp ${u} lần]` : '') + " #SenkoHanabi #techgym",
 };

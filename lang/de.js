@@ -41,5 +41,5 @@
   langLabel: "Sprache",
   newBest: "— Neuer Rekord —",
   maxCombo: n => `Beste Serie: ${n}`,
-  shareText: (s, c, u) => `Ich habe ${s} Punkte in Senko Hanabi, dem japanischen Wunderkerzen-Spiel, erreicht!` + (c >= 2 ? ` (beste Serie: ${c})` : '') + (u ? ` [${u}× fortgesetzt]` : '') + " #SenkoHanabi",
+  shareText: (s, c, u) => `Ich habe ${s} Punkte in Senko Hanabi, dem japanischen Wunderkerzen-Spiel, erreicht!` + (c >= 2 ? ` (beste Serie: ${c})` : '') + (u ? ` [${u}× fortgesetzt]` : '') + " #SenkoHanabi #techgym",
 };

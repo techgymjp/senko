@@ -41,5 +41,5 @@
   langLabel: "Dil",
   newBest: "— Yeni rekor —",
   maxCombo: n => `En iyi seri: ${n}`,
-  shareText: (s, c, u) => `Japon maytabı oyunu Senko Hanabi'de ${s} puan yaptım!` + (c >= 2 ? ` (en iyi seri: ${c})` : '') + (u ? ` [${u} kez devam]` : '') + " #SenkoHanabi",
+  shareText: (s, c, u) => `Japon maytabı oyunu Senko Hanabi'de ${s} puan yaptım!` + (c >= 2 ? ` (en iyi seri: ${c})` : '') + (u ? ` [${u} kez devam]` : '') + " #SenkoHanabi #techgym",
 };

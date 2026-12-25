@@ -41,5 +41,5 @@
   langLabel: "Language",
   newBest: "— New best —",
   maxCombo: n => `Best streak: ${n}`,
-  shareText: (s, c, u) => `I scored ${s} in Senko Hanabi, the Japanese sparkler game!` + (c >= 2 ? ` (best streak ${c})` : '') + (u ? ` [continued ${u}x]` : '') + " #SenkoHanabi",
+  shareText: (s, c, u) => `I scored ${s} in Senko Hanabi, the Japanese sparkler game!` + (c >= 2 ? ` (best streak ${c})` : '') + (u ? ` [continued ${u}x]` : '') + " #SenkoHanabi #techgym",
 };

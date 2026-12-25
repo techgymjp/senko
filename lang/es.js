@@ -41,5 +41,5 @@
   langLabel: "Idioma",
   newBest: "— Nuevo récord —",
   maxCombo: n => `Mejor racha: ${n}`,
-  shareText: (s, c, u) => `¡Hice ${s} puntos en Senko Hanabi, el juego de bengalas japonesas!` + (c >= 2 ? ` (mejor racha: ${c})` : '') + (u ? ` [continuaciones: ${u}]` : '') + " #SenkoHanabi",
+  shareText: (s, c, u) => `¡Hice ${s} puntos en Senko Hanabi, el juego de bengalas japonesas!` + (c >= 2 ? ` (mejor racha: ${c})` : '') + (u ? ` [continuaciones: ${u}]` : '') + " #SenkoHanabi #techgym",
 };

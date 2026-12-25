@@ -41,5 +41,5 @@
   langLabel: "Langue",
   newBest: "— Nouveau record —",
   maxCombo: n => `Meilleure série : ${n}`,
-  shareText: (s, c, u) => `J’ai fait ${s} points dans Senko Hanabi, le jeu de cierges magiques japonais !` + (c >= 2 ? ` (meilleure série : ${c})` : '') + (u ? ` [reprises : ${u}]` : '') + " #SenkoHanabi",
+  shareText: (s, c, u) => `J’ai fait ${s} points dans Senko Hanabi, le jeu de cierges magiques japonais !` + (c >= 2 ? ` (meilleure série : ${c})` : '') + (u ? ` [reprises : ${u}]` : '') + " #SenkoHanabi #techgym",
 };

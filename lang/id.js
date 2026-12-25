@@ -41,5 +41,5 @@
   langLabel: "Bahasa",
   newBest: "— Rekor baru —",
   maxCombo: n => `Rangkaian terbaik: ${n}`,
-  shareText: (s, c, u) => `Aku dapat ${s} poin di Senko Hanabi, game kembang api senko Jepang!` + (c >= 2 ? ` (rangkaian terbaik ${c})` : '') + (u ? ` [lanjut ${u} kali]` : '') + " #SenkoHanabi",
+  shareText: (s, c, u) => `Aku dapat ${s} poin di Senko Hanabi, game kembang api senko Jepang!` + (c >= 2 ? ` (rangkaian terbaik ${c})` : '') + (u ? ` [lanjut ${u} kali]` : '') + " #SenkoHanabi #techgym",
 };

@@ -23,7 +23,8 @@ if (APP) {
     '.js': /[ \t]*\/\/ web-only:start[\s\S]*?\/\/ web-only:end[ \t]*\n?/g,
   };
   // 取り除き忘れがあればビルドを止める
-  const banned = [/__senko/, /web-only/, /github\.io/i, /play\.google\.com/i, /Google Play/i, /storeLink/];
+  // github.io はシェアの URL（Web 版のゲーム）で使うので禁止しない
+  const banned = [/__senko/, /web-only/, /play\.google\.com/i, /Google Play/i, /storeLink/];
   const problems = [];
   for (const name of fs.readdirSync(out)) {
     const file = path.join(out, name), re = strip[path.extname(name)];

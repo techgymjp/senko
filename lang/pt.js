@@ -41,5 +41,5 @@
   langLabel: "Idioma",
   newBest: "— Novo recorde —",
   maxCombo: n => `Melhor sequência: ${n}`,
-  shareText: (s, c, u) => `Fiz ${s} pontos em Senko Hanabi, o jogo de estrelinhas japonesas!` + (c >= 2 ? ` (melhor sequência: ${c})` : '') + (u ? ` [continuações: ${u}]` : '') + " #SenkoHanabi",
+  shareText: (s, c, u) => `Fiz ${s} pontos em Senko Hanabi, o jogo de estrelinhas japonesas!` + (c >= 2 ? ` (melhor sequência: ${c})` : '') + (u ? ` [continuações: ${u}]` : '') + " #SenkoHanabi #techgym",
 };

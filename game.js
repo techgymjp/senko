@@ -1383,8 +1383,8 @@ $('contWatch').addEventListener('click', async () => {
 });
 
 // ---------- シェア ----------
-// シェア文に付ける URL（Web 版・アプリ版とも同じ。線香花火の紹介ページ）
-const SHARE_URL = 'https://techgym.jp/column/claude-code-game-senko/';
+// シェア文に付ける URL（Web 版・アプリ版とも同じ。Web 版のゲーム＝GitHub Pages）
+const SHARE_URL = 'https://techgymjp.github.io/senko/';
 function shareUrl() { return SHARE_URL; }
 $('shareBtn').addEventListener('click', async () => {
   const text = T('shareText', score.toLocaleString(), bestCombo, contUsed);
