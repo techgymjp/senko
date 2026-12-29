@@ -1258,16 +1258,18 @@ function setScreen(name) {
   document.body.dataset.screen = name;
   for (const [key, id] of Object.entries(OVERLAYS)) $(id).classList.toggle('hidden', key !== name);
   if (name === 'title') updateBestLine();
-  // バナー広告は使わない（AdMob の「コンテンツより広告が多い」の警告を受けて、2026-12 に全廃）
+  // バナーは結果画面だけ。中身の少ない画面（タイトル・あそびかた・ひと休み）には出さない
+  // （AdMob の「コンテンツより広告が多い」にならないように）
+  Ads.setBanner(name === 'over');
 }
 function updateBestLine() { $('bestLine').textContent = best > 0 ? T('bestLine', best.toLocaleString()) : ''; }
 
 // 全画面広告: 結果画面から次へ進むとき（もう一度・タイトルへ）だけ。
-// 3 ゲームに 1 回まで、前回から 5 分以上あいたときだけ出す（起動から 5 分間も出さない）。リワード広告を見たゲームのあとは出さない。
+// 2 ゲームに 1 回まで、前回から 3 分以上あいたときだけ出す。リワード広告を見たゲームのあとは出さない。
 // プレイ開始・ひと休みからの再開・あそびかたから戻るときには出さない
 // （AdMob の「コンテンツより広告が多い」にならないように）
-const AD_EVERY_GAMES = 3;
-const AD_MIN_GAP_MS = 5 * 60 * 1000;
+const AD_EVERY_GAMES = 2;
+const AD_MIN_GAP_MS = 3 * 60 * 1000;
 let adBusy = false;
 let gamesSinceAd = 0;
 let lastAdAt = Date.now();  // 起動してすぐには出さない
@@ -1299,6 +1301,7 @@ function startGame() {
 }
 function playFromMenu() {
   initAudio();
+  Ads.setBanner(false);
   if (screen === 'over') leaveResult(startGame);
   else startGame();
 }

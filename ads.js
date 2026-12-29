@@ -9,20 +9,20 @@ window.Ads = (() => {
       test: {
         interstitial: 'ca-app-pub-3940256099942544/1033173712',
         rewarded: 'ca-app-pub-3940256099942544/5224354917',
-        banner: '',  // バナーは使わない（AdMob の警告を受けて全廃）
+        banner: 'ca-app-pub-3940256099942544/6300978111',
       },
       // 本番の広告ユニット(AdMob の Android アプリ「線香花火」)
       production: {
         interstitial: 'ca-app-pub-6411535997477460/8713301677',
         rewarded: 'ca-app-pub-6411535997477460/9885627592',
-        banner: '',  // バナーは使わない（AdMob の警告を受けて全廃）
+        banner: 'ca-app-pub-6411535997477460/5368953035',
       },
     },
     ios: {
       test: {
         interstitial: 'ca-app-pub-3940256099942544/4411468910',
         rewarded: 'ca-app-pub-3940256099942544/1712485313',
-        banner: '',  // バナーは使わない（AdMob の警告を受けて全廃）
+        banner: 'ca-app-pub-3940256099942544/2934735716',
       },
       // iOS 版はまだない
       production: {
